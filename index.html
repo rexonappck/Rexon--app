@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,20 +15,33 @@ button{background:#238636;color:white;font-weight:bold}
 <p>Enter your VIP code</p>
 <input id="code" placeholder="REXONVIP-XXXX-XXXX-XXXX">
 <button onclick="checkCode()">Activate VIP</button>
-
+<p id="msg"></p>
 <div class="card">
 <h3>Import File</h3>
 <input type="file" id="file">
 <p id="fileName"></p>
 </div>
-
 <script>
+const vipCodes=[
+"REXONVIP-7K9P-2MX4-Q8LD",
+"REXONVIP-4R8T-9WQ2-Z6HN",
+"REXONVIP-9D3F-7KLP-5XQM",
+"REXONVIP-2H6N-8VRT-4YJK",
+"REXONVIP-6Q9W-3ZPX-7MND"
+];
 function checkCode(){
-  let c=document.getElementById('code').value.trim();
-  alert(c.startsWith('REXONVIP-') ? 'Code format correct aanu' : 'Wrong code');
+let c=document.getElementById('code').value.trim().toUpperCase().replaceAll('—','-').replaceAll('–','-');
+let m=document.getElementById('msg');
+if(vipCodes.includes(c)){
+m.innerText='VIP Activated ✅';
+m.style.color='#3fb950';
+}else{
+m.innerText='Invalid Code ❌';
+m.style.color='#f85149';
+}
 }
 document.getElementById('file').onchange=function(){
-  document.getElementById('fileName').innerText=this.files[0].name;
+document.getElementById('fileName').innerText=this.files[0].name;
 };
 </script>
 </body>
