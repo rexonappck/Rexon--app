@@ -1,13 +1,21 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rexon</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="REXON">
+<link rel="apple-touch-icon" href="2b0d81ba-674b-3fa8-47a4-3e249fc3d596.jpeg">
+<link rel="icon" href="2b0d81ba-674b-3fa8-47a4-3e249fc3d596.jpeg">
+<link rel="manifest" href="manifest.json">
+<title>REXON VIP</title>
 <style>
-body{background:#0d1117;color:white;font-family:sans-serif;text-align:center;padding:30px}
-input,button{width:90%;padding:15px;margin:10px;border-radius:12px;border:none;font-size:16px}
-button{background:#238636;color:white;font-weight:bold}
-.card{background:#161b22;padding:20px;border-radius:16px;margin-top:20px}
+body{background:#0d1117;color:white;font-family:Arial;text-align:center;padding:25px}
+h1{font-size:40px;letter-spacing:2px}
+input,button{width:92%;padding:16px;margin:10px 0;border-radius:14px;border:none;font-size:16px;box-sizing:border-box}
+input{background:#161b22;color:white;border:1px solid #30363d;text-align:center}
+button{background:#00c853;color:white;font-weight:bold}
+.card{background:#161b22;padding:20px;border-radius:18px;margin-top:25px}
+#msg{font-weight:bold;font-size:18px}
 </style>
 </head>
 <body>
@@ -34,10 +42,10 @@ let c=document.getElementById('code').value.trim().toUpperCase().replaceAll('—
 let m=document.getElementById('msg');
 if(vipCodes.includes(c)){
 m.innerText='VIP Activated ✅';
-m.style.color='#3fb950';
+m.style.color='#00ff66';
 }else{
 m.innerText='Invalid Code ❌';
-m.style.color='#f85149';
+m.style.color='#ff4444';
 }
 }
 document.getElementById('file').onchange=function(){
