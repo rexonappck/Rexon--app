@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rexon</title>
+<style>
+body{background:#0d1117;color:white;font-family:sans-serif;text-align:center;padding:30px}
+input,button{width:90%;padding:15px;margin:10px;border-radius:12px;border:none;font-size:16px}
+button{background:#238636;color:white;font-weight:bold}
+.card{background:#161b22;padding:20px;border-radius:16px;margin-top:20px}
+</style>
+</head>
+<body>
+<h1>REXON VIP</h1>
+<p>Enter your VIP code</p>
+<input id="code" placeholder="REXONVIP-XXXX-XXXX-XXXX">
+<button onclick="checkCode()">Activate VIP</button>
+
+<div class="card">
+<h3>Import File</h3>
+<input type="file" id="file">
+<p id="fileName"></p>
+</div>
+
+<script>
+function checkCode(){
+  let c=document.getElementById('code').value.trim();
+  alert(c.startsWith('REXONVIP-') ? 'Code format correct aanu' : 'Wrong code');
+}
+document.getElementById('file').onchange=function(){
+  document.getElementById('fileName').innerText=this.files[0].name;
+};
+</script>
+</body>
+</html>
